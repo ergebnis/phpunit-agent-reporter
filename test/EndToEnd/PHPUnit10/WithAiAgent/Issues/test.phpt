@@ -1,5 +1,5 @@
 --TEST--
-Extension outputs JSON with deprecations, notices, and warnings when tests trigger them
+Extension counts deprecations, notices, and warnings without details when details are not displayed
 --ENV--
 AI_AGENT=1
 --FILE--
@@ -17,53 +17,9 @@ $application = new TextUI\Application();
 
 $application->run($_SERVER['argv']);
 --EXPECTF--
-{
-    "result": "success",
-    "summary": {
-        "assertions": 3,
-        "deprecations": 1,
-        "errors": 0,
-        "failures": 0,
-        "incomplete": 0,
-        "notices": 1,
-        "phpunitDeprecations": 0,
-        "phpunitNotices": 0,
-        "phpunitWarnings": 0,
-        "risky": 0,
-        "skipped": 0,
-        "tests": 3,
-        "warnings": 1
-    },
-    "details": {
-        "deprecations": [
-            {
-                "file": "%s/test/EndToEnd/PHPUnit10/WithAiAgent/Issues/ExampleTest.php",
-                "line": %d,
-                "message": "Something is deprecated.",
-                "triggeredBy": [
-                    "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit10\\WithAiAgent\\Issues\\ExampleTest::testTriggeringDeprecation"
-                ]
-            }
-        ],
-        "notices": [
-            {
-                "file": "%s/test/EndToEnd/PHPUnit10/WithAiAgent/Issues/ExampleTest.php",
-                "line": %d,
-                "message": "Something is noteworthy.",
-                "triggeredBy": [
-                    "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit10\\WithAiAgent\\Issues\\ExampleTest::testTriggeringNotice"
-                ]
-            }
-        ],
-        "warnings": [
-            {
-                "file": "%s/test/EndToEnd/PHPUnit10/WithAiAgent/Issues/ExampleTest.php",
-                "line": %d,
-                "message": "Something is dangerous.",
-                "triggeredBy": [
-                    "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit10\\WithAiAgent\\Issues\\ExampleTest::testTriggeringWarning"
-                ]
-            }
-        ]
-    }
-}
+PHPUnit %s by Sebastian Bergmann and contributors.
+
+Runtime:       PHP %s
+Configuration: %s/test/EndToEnd/PHPUnit10/WithAiAgent/Issues/phpunit.xml
+
+OK (3 tests, 3 assertions, 1 deprecation, 1 warning, 1 notice)

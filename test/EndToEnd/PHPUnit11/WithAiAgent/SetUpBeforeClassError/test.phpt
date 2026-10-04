@@ -1,5 +1,5 @@
 --TEST--
-Extension outputs JSON with an error when setUpBeforeClass() errors
+Extension prints error when setUpBeforeClass() errors
 --ENV--
 AI_AGENT=1
 --FILE--
@@ -17,31 +17,15 @@ $application = new TextUI\Application();
 
 $application->run($_SERVER['argv']);
 --EXPECTF--
-{
-    "result": "exception",
-    "summary": {
-        "assertions": 0,
-        "deprecations": 0,
-        "errors": 1,
-        "failures": 0,
-        "incomplete": 0,
-        "notices": 0,
-        "phpunitDeprecations": 0,
-        "phpunitNotices": 0,
-        "phpunitWarnings": 0,
-        "risky": 0,
-        "skipped": 0,
-        "tests": 1,
-        "warnings": 0
-    },
-    "details": {
-        "errors": [
-            {
-                "file": "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit11\\WithAiAgent\\SetUpBeforeClassError\\ExampleTest",
-                "line": %d,
-                "message": "Something went wrong before the first test.",
-                "test": "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit11\\WithAiAgent\\SetUpBeforeClassError\\ExampleTest::setUpBeforeClass"
-            }
-        ]
-    }
-}
+PHPUnit %s by Sebastian Bergmann and contributors.
+
+Runtime:       PHP %s
+Configuration: %s/test/EndToEnd/PHPUnit11/WithAiAgent/SetUpBeforeClassError/phpunit.xml
+
+
+--- ERROR: Ergebnis\PHPUnit\AgentReporter\Test\EndToEnd\PHPUnit11\WithAiAgent\SetUpBeforeClassError\ExampleTest
+  RuntimeException: Something went wrong before the first test.
+
+  test/EndToEnd/PHPUnit11/WithAiAgent/SetUpBeforeClassError/ExampleTest.php:22
+
+ERRORS (1 test, 0 assertions, 1 error)

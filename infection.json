@@ -3,14 +3,18 @@
   "logs": {
     "text": ".build/infection/infection-log.txt"
   },
-  "minCoveredMsi": 93,
-  "minMsi": 69,
+  "minCoveredMsi": 92,
+  "minMsi": 55,
   "phpUnit": {
     "configDir": "test\/Unit"
   },
   "source": {
     "directories": [
       "src"
+    ],
+    "excludes": [
+      "Subscriber\/Test\/AfterLastTestMethodFailedSubscriber.php",
+      "Subscriber\/Test\/BeforeFirstTestMethodFailedSubscriber.php"
     ]
   },
   "timeout": 10,

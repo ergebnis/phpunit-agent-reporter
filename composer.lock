@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "36234c92be91d5f76c548d6ef2f610fe",
+    "content-hash": "fe48f28c9bb9b8ff5f6f2dcf2fe99152",
     "packages": [
         {
             "name": "ergebnis/agent-detector",
@@ -6720,7 +6720,8 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0"
+        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0",
+        "ext-mbstring": "*"
     },
     "platform-dev": {},
     "platform-overrides": {
