@@ -48,6 +48,10 @@ For a full diff see [`1.3.0...1.4.0`][1.3.0...1.4.0].
 
 - Allowed installation of `ergebnis/agent-detector:^2.0.0` ([#163], [#181]), by [@localheinz]
 
+### Changed
+
+- Rendered output matching compact output of `phpunit/phpunit:^13.5.0` instead of JSON ([#149]), by [@localheinz]
+
 ## [`1.3.0`][1.3.0]
 
 For a full diff see [`1.2.2...1.3.0`][1.2.2...1.3.0].
@@ -162,6 +166,7 @@ For a full diff see [`1902cc2...0.1.0`][1902cc2...0.1.0].
 [#142]: https://github.com/ergebnis/phpunit-agent-reporter/pull/142
 [#143]: https://github.com/ergebnis/phpunit-agent-reporter/pull/143
 [#144]: https://github.com/ergebnis/phpunit-agent-reporter/pull/144
+[#149]: https://github.com/ergebnis/phpunit-agent-reporter/pull/149
 [#163]: https://github.com/ergebnis/phpunit-agent-reporter/pull/163
 [#180]: https://github.com/ergebnis/phpunit-agent-reporter/pull/180
 [#181]: https://github.com/ergebnis/phpunit-agent-reporter/pull/181
