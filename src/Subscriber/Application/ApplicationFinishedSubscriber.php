@@ -23,25 +23,14 @@ use PHPUnit\TestRunner;
  */
 final class ApplicationFinishedSubscriber implements Event\Application\FinishedSubscriber
 {
-    private readonly Report\TestResultTranslator $testResultTranslator;
-    private readonly Reporter\Reporter $reporter;
-
-    /**
-     * @var resource
-     */
-    private $output;
-
     /**
      * @param resource $output
      */
     public function __construct(
-        Report\TestResultTranslator $testResultTranslator,
-        Reporter\Reporter $reporter,
-        $output,
+        private readonly Report\TestResultTranslator $testResultTranslator,
+        private readonly Reporter\Reporter $reporter,
+        private $output,
     ) {
-        $this->testResultTranslator = $testResultTranslator;
-        $this->reporter = $reporter;
-        $this->output = $output;
     }
 
     public function notify(Event\Application\Finished $event): void
