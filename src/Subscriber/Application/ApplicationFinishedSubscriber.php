@@ -26,8 +26,11 @@ final class ApplicationFinishedSubscriber implements Event\Application\FinishedS
     /**
      * @param resource $output
      */
-    public function __construct(private readonly Report\TestResultTranslator $testResultTranslator, private readonly Reporter\Reporter $reporter, private $output)
-    {
+    public function __construct(
+        private readonly Report\TestResultTranslator $testResultTranslator,
+        private readonly Reporter\Reporter $reporter,
+        private $output,
+    ) {
     }
 
     public function notify(Event\Application\Finished $event): void
