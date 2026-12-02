@@ -22,7 +22,7 @@
     "phpunit/phpunit": "^10.5.62 || ^11.5.50 || ^12.5.8 || ^13.0.0"
   },
   "require-dev": {
-    "ergebnis/composer-normalize": "^2.58.0",
+    "ergebnis/composer-normalize": "^2.59.0",
     "ergebnis/license": "^2.10.0",
     "ergebnis/php-cs-fixer-config": "^6.67.0",
     "ergebnis/phpstan-rules": "^2.18.0",
