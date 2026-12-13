@@ -1,8 +1,8 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Call to method isAgentPresent\(\) on an unknown class Ergebnis\\AgentDetector\\EnvironmentDetector\.$#'
-			identifier: class.notFound
+			message: '#^Cannot instantiate interface Ergebnis\\AgentDetector\\Detector\.$#'
+			identifier: new.interface
 			count: 1
 			path: src/Extension.php
 

@@ -24,7 +24,7 @@
   "require-dev": {
     "ergebnis/composer-normalize": "^2.59.0",
     "ergebnis/license": "^2.11.0",
-    "ergebnis/php-cs-fixer-config": "^6.67.0",
+    "ergebnis/php-cs-fixer-config": "^6.69.1",
     "ergebnis/phpstan-rules": "^2.19.0",
     "ergebnis/rector-config": "~0.5.0",
     "fakerphp/faker": "^1.24.1",
@@ -52,6 +52,9 @@
       "infection/extension-installer": true
     },
     "audit": {
+      "ignore": {
+        "GHSA-3xg7-cw94-2qmp": "This package needs to support PHP 8.1, where infection/infection requires versions of colinodell/json5 affected by this vulnerability."
+      },
       "abandoned": "report"
     },
     "platform": {
