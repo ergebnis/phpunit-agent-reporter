@@ -52,6 +52,9 @@
       "infection/extension-installer": true
     },
     "audit": {
+      "ignore": {
+        "GHSA-3xg7-cw94-2qmp": "This package needs to support PHP 8.1, where infection/infection requires versions of colinodell/json5 affected by this vulnerability."
+      },
       "abandoned": "report"
     },
     "platform": {
