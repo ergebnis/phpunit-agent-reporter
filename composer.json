@@ -28,7 +28,7 @@
     "ergebnis/phpstan-rules": "^2.19.0",
     "ergebnis/rector-config": "~0.7.0",
     "fakerphp/faker": "^1.24.1",
-    "infection/infection": "~0.27.11",
+    "infection/infection": "~0.29.8",
     "justinrainbow/json-schema": "^5.0.0 || ^6.0.0",
     "phpstan/phpstan": "^2.4.1",
     "phpstan/phpstan-deprecation-rules": "^2.0.7",
@@ -52,9 +52,6 @@
       "infection/extension-installer": true
     },
     "audit": {
-      "ignore": {
-        "GHSA-3xg7-cw94-2qmp": "This package needs to support PHP 8.1, where infection/infection requires versions of colinodell/json5 affected by this vulnerability."
-      },
       "abandoned": "report"
     },
     "platform": {
