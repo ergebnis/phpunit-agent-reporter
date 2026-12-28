@@ -23,3 +23,16 @@ Runtime:       PHP %s
 Configuration: %s/test/EndToEnd/PHPUnit12/WithAiAgent/PhpunitNotice/phpunit.xml
 
 OK (1 test, 1 assertion, 1 PHPUnit notice)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit12/WithAiAgent/PhpunitNotice/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit12/WithAiAgent/PhpunitNotice/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit12/WithAiAgent/PhpunitNotice/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 0
+Tests: 1 run, 1 assertion
+Issues triggered by tests: 1 PHPUnit notice

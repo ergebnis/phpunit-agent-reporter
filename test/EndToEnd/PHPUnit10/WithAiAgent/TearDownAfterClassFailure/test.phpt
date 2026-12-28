@@ -29,3 +29,15 @@ Configuration: %s/test/EndToEnd/PHPUnit10/WithAiAgent/TearDownAfterClassFailure/
   test/EndToEnd/PHPUnit10/WithAiAgent/TearDownAfterClassFailure/ExampleTest.php:22
 
 ERRORS (1 test, 1 assertion, 1 error)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit10/WithAiAgent/TearDownAfterClassFailure/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit10/WithAiAgent/TearDownAfterClassFailure/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit10/WithAiAgent/TearDownAfterClassFailure/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 2
+Tests: 1 run, 1 assertion, 1 errored

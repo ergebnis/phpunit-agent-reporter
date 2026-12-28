@@ -170,6 +170,75 @@ final class CompactRendererTest extends Framework\TestCase
         ));
     }
 
+    public function testLabelledLineReturnsLabelAndValueFollowedByLineBreak(): void
+    {
+        $faker = self::faker();
+
+        $label = \ucfirst($faker->word());
+        $value = $faker->sentence();
+
+        $renderer = new Output\CompactRenderer(
+            new Output\Sanitizer(),
+            '/' . $faker->slug(),
+        );
+
+        $labelledLine = $renderer->labelledLine(
+            $label,
+            $value,
+        );
+
+        self::assertSame($label . ': ' . $value . \PHP_EOL, $labelledLine);
+    }
+
+    public function testLabelledLineEscapesLineBreaksAndControlCharactersInValue(): void
+    {
+        $faker = self::faker();
+
+        $label = \ucfirst($faker->word());
+
+        $renderer = new Output\CompactRenderer(
+            new Output\Sanitizer(),
+            '/' . $faker->slug(),
+        );
+
+        $labelledLine = $renderer->labelledLine(
+            $label,
+            "foo\nbar\r\nbaz\rqux\e",
+        );
+
+        self::assertSame($label . ': foo\u{000A}bar\u{000D}\u{000A}baz\u{000D}qux\u{001B}' . \PHP_EOL, $labelledLine);
+    }
+
+    public function testPathReturnsPathRelativeToWorkingDirectoryWhenFileIsInsideWorkingDirectory(): void
+    {
+        $faker = self::faker();
+
+        $workingDirectory = '/' . $faker->slug();
+        $file = $faker->word() . '/' . $faker->word() . '.php';
+
+        $renderer = new Output\CompactRenderer(
+            new Output\Sanitizer(),
+            $workingDirectory,
+        );
+
+        self::assertSame($file, $renderer->path($workingDirectory . '/' . $file));
+    }
+
+    public function testPathReturnsPathWhenFileIsOutsideWorkingDirectory(): void
+    {
+        $faker = self::faker();
+
+        $workingDirectory = '/' . $faker->slug();
+        $file = $workingDirectory . '-' . $faker->word() . '/' . $faker->word() . '.php';
+
+        $renderer = new Output\CompactRenderer(
+            new Output\Sanitizer(),
+            $workingDirectory,
+        );
+
+        self::assertSame($file, $renderer->path($file));
+    }
+
     public function testBodyReturnsSanitizedBodyWithEachLineThatIsNotEmptyIndentedFollowedByLineBreak(): void
     {
         $renderer = new Output\CompactRenderer(

@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`1.8.1...main`][1.8.1...main].
 
+### Added
+
+- Added a receipt matching the receipt of `phpunit/phpunit:^13.5.0` ([#225]), by [@localheinz]
+
 ### Changed
 
 - Rendered output matching the compact output of `phpunit/phpunit:^13.5.0` instead of JSON ([#149]), by [@localheinz]
@@ -183,6 +187,7 @@ For a full diff see [`1902cc2...0.1.0`][1902cc2...0.1.0].
 [#186]: https://github.com/ergebnis/phpunit-agent-reporter/pull/186
 [#187]: https://github.com/ergebnis/phpunit-agent-reporter/pull/187
 [#194]: https://github.com/ergebnis/phpunit-agent-reporter/pull/194
+[#225]: https://github.com/ergebnis/phpunit-agent-reporter/pull/225
 [#227]: https://github.com/ergebnis/phpunit-agent-reporter/pull/227
 
 [@localheinz]: https://github.com/localheinz

@@ -63,6 +63,23 @@ final class CompactRenderer
         );
     }
 
+    public function labelledLine(
+        string $label,
+        string $value,
+    ): string {
+        return \sprintf(
+            '%s: %s%s',
+            $label,
+            $this->singleLine($value),
+            \PHP_EOL,
+        );
+    }
+
+    public function path(string $path): string
+    {
+        return $this->pathRelativeToWorkingDirectory($path);
+    }
+
     public function body(string $body): string
     {
         $lines = \explode(

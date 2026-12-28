@@ -27,3 +27,15 @@ Configuration: %s/test/EndToEnd/PHPUnit11/WithAiAgent/Output/phpunit.xml
 Hello, World!
 
 OK (1 test, 1 assertion)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit11/WithAiAgent/Output/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit11/WithAiAgent/Output/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit11/WithAiAgent/Output/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 0
+Tests: 1 run, 1 assertion

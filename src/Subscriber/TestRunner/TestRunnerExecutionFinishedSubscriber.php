@@ -21,12 +21,15 @@ use PHPUnit\Event;
  */
 final class TestRunnerExecutionFinishedSubscriber implements Event\TestRunner\ExecutionFinishedSubscriber
 {
-    public function __construct(private readonly Reporter\ProgressReporter $progressReporter)
-    {
+    public function __construct(
+        private readonly Reporter\ProgressReporter $progressReporter,
+        private readonly Reporter\ReceiptReporter $receiptReporter,
+    ) {
     }
 
     public function notify(Event\TestRunner\ExecutionFinished $event): void
     {
         $this->progressReporter->testRunnerExecutionFinished();
+        $this->receiptReporter->testRunnerExecutionFinished($event->telemetryInfo()->time());
     }
 }
