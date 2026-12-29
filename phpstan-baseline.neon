@@ -37,6 +37,12 @@ parameters:
 			path: src/Report/TestResultTranslator.php
 
 		-
+			message: '#^Cannot call method className\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
 			message: '#^Cannot call method file\(\) on mixed\.$#'
 			identifier: method.nonObject
 			count: 1
@@ -55,6 +61,30 @@ parameters:
 			path: src/Report/TestResultTranslator.php
 
 		-
+			message: '#^Cannot call method message\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
+			message: '#^Cannot call method methodName\(\) on mixed\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
+			message: '#^Class PHPUnit\\Event\\Test\\AfterLastTestMethodFailed not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
+			message: '#^Class PHPUnit\\Event\\Test\\BeforeFirstTestMethodFailed not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
 			message: '#^PHPDoc tag @var for variable \$testRunnerTriggeredNoticeEvents contains unknown class PHPUnit\\Event\\TestRunner\\NoticeTriggered\.$#'
 			identifier: class.notFound
 			count: 1
@@ -69,17 +99,29 @@ parameters:
 		-
 			message: '#^Parameter \#1 \$value of static method Ergebnis\\PHPUnit\\AgentReporter\\Report\\File\:\:fromString\(\) expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 1
+			count: 2
 			path: src/Report/TestResultTranslator.php
 
 		-
 			message: '#^Parameter \#1 \$value of static method Ergebnis\\PHPUnit\\AgentReporter\\Report\\Message\:\:fromString\(\) expects string, mixed given\.$#'
 			identifier: argument.type
-			count: 2
+			count: 3
 			path: src/Report/TestResultTranslator.php
 
 		-
 			message: '#^Parameter \#1 \$value of static method Ergebnis\\PHPUnit\\AgentReporter\\Report\\TestIdentifier\:\:fromString\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Report/TestResultTranslator.php
+
+		-
+			message: '#^Parameter \#3 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, mixed given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Report/TestResultTranslator.php

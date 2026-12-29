@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`1.8.0...main`][1.8.0...main].
 
+### Fixed
+
+- Reported failed assertions in `setUpBeforeClass()` and `tearDownAfterClass()` when using `phpunit/phpunit:^12.2.0` or later ([#227]), by [@localheinz]
+
 ## [`1.8.0`][1.8.0]
 
 For a full diff see [`1.7.0...1.8.0`][1.7.0...1.8.0].
@@ -168,5 +172,6 @@ For a full diff see [`1902cc2...0.1.0`][1902cc2...0.1.0].
 [#186]: https://github.com/ergebnis/phpunit-agent-reporter/pull/186
 [#187]: https://github.com/ergebnis/phpunit-agent-reporter/pull/187
 [#194]: https://github.com/ergebnis/phpunit-agent-reporter/pull/194
+[#227]: https://github.com/ergebnis/phpunit-agent-reporter/pull/227
 
 [@localheinz]: https://github.com/localheinz
