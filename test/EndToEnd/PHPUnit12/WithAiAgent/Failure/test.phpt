@@ -20,10 +20,10 @@ $application->run($_SERVER['argv']);
 {
     "result": "failure",
     "summary": {
-        "assertions": 2,
+        "assertions": 3,
         "deprecations": 0,
         "errors": 0,
-        "failures": 1,
+        "failures": 2,
         "incomplete": 0,
         "notices": 0,
         "phpunitDeprecations": 0,
@@ -31,7 +31,7 @@ $application->run($_SERVER['argv']);
         "phpunitWarnings": 0,
         "risky": 0,
         "skipped": 0,
-        "tests": 2,
+        "tests": 3,
         "warnings": 0
     },
     "details": {
@@ -41,6 +41,15 @@ $application->run($_SERVER['argv']);
                 "line": %d,
                 "message": "Failed asserting that false is true.",
                 "test": "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit12\\WithAiAgent\\Failure\\ExampleTest::testFailing"
+            },
+            {
+                "actual": "'bar'",
+                "diff": "\n--- Expected\n+++ Actual\n@@ @@\n-'foo'\n+'bar'\n",
+                "expected": "'foo'",
+                "file": "%s/test/EndToEnd/PHPUnit12/WithAiAgent/Failure/ExampleTest.php",
+                "line": %d,
+                "message": "Failed asserting that two strings are identical.",
+                "test": "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit12\\WithAiAgent\\Failure\\ExampleTest::testFailingStringComparison"
             }
         ]
     }

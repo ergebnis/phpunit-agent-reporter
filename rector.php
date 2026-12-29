@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 use Ergebnis\Rector;
+use Rector\DeadCode;
 use Rector\PHPUnit;
 
 $ruleSet = Rector\Config\RuleSet\Php81::create()->withRules(Rector\Config\Rules::fromArray([
@@ -37,6 +38,12 @@ return Rector\Config\Factory::fromRuleSet($ruleSet)
         __DIR__ . '/rector.php',
     ])
     ->withSkip([
+        DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector::class => [
+            __DIR__ . '/test/EndToEnd/',
+        ],
+        PHPUnit\CodeQuality\Rector\ClassMethod\RemoveEmptyTestMethodRector::class => [
+            __DIR__ . '/test/EndToEnd/',
+        ],
         PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonAssertingTestRector::class => [
             __DIR__ . '/test/EndToEnd/',
         ],
