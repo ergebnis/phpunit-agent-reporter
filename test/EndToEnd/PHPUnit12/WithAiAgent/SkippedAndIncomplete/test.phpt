@@ -23,3 +23,15 @@ Runtime:       PHP %s
 Configuration: %s/test/EndToEnd/PHPUnit12/WithAiAgent/SkippedAndIncomplete/phpunit.xml
 
 OK (2 tests, 0 assertions, 1 skipped, 1 incomplete)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit12/WithAiAgent/SkippedAndIncomplete/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit12/WithAiAgent/SkippedAndIncomplete/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit12/WithAiAgent/SkippedAndIncomplete/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 0
+Tests: 2 run, 0 assertions, 1 skipped, 1 incomplete

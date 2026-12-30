@@ -62,14 +62,34 @@ foreach ($directories as $directory) {
     $compactOutput = \shell_exec($command . ' --compact 2>&1');
 
     /**
-     * The extension does not print the receipt of the test run that phpunit/phpunit prints last.
+     * The receipts of two test runs differ in the times, the duration, and the --compact option.
      *
-     * @see https://github.com/sebastianbergmann/phpunit/blob/13.5.2/src/TextUI/Output/Compact/ReceiptPrinter.php
+     * @see https://github.com/sebastianbergmann/phpunit/blob/13.5.6/src/TextUI/Output/Compact/ReceiptPrinter.php
      */
+    $patterns = [
+        '/^(Started|Ended): \S+/m',
+        '/^Duration: \S+ seconds$/m',
+        '/^(Arguments: .*) --compact$/m',
+    ];
+
+    $replacements = [
+        '$1: %s',
+        'Duration: %s seconds',
+        '$1',
+    ];
+
+    if (\is_string($output)) {
+        $output = \preg_replace(
+            $patterns,
+            $replacements,
+            $output,
+        );
+    }
+
     if (\is_string($compactOutput)) {
         $compactOutput = \preg_replace(
-            '/\n--- RECEIPT\n.*\z/s',
-            '',
+            $patterns,
+            $replacements,
             $compactOutput,
         );
     }

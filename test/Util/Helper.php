@@ -13,10 +13,13 @@ declare(strict_types=1);
 
 namespace Ergebnis\PHPUnit\AgentReporter\Test\Util;
 
+use Ergebnis\PHPUnit\AgentReporter\Output;
+use Ergebnis\PHPUnit\AgentReporter\Reporter;
 use Faker\Factory;
 use Faker\Generator;
 use PHPUnit\Event;
 use PHPUnit\Metadata;
+use PHPUnit\TestRunner;
 
 trait Helper
 {
@@ -89,6 +92,117 @@ trait Helper
             ),
             Metadata\MetadataCollection::fromArray([]),
             $testData,
+        );
+    }
+
+    final protected static function telemetryInfoAt(Event\Telemetry\HRTime $time): Event\Telemetry\Info
+    {
+        $duration = Event\Telemetry\Duration::fromSecondsAndNanoseconds(
+            0,
+            0,
+        );
+        $memoryUsage = Event\Telemetry\MemoryUsage::fromBytes(0);
+
+        return new Event\Telemetry\Info(
+            new Event\Telemetry\Snapshot(
+                $time,
+                $memoryUsage,
+                $memoryUsage,
+                new Event\Telemetry\GarbageCollectorStatus(
+                    0,
+                    0,
+                    0,
+                    0,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                ),
+            ),
+            $duration,
+            $memoryUsage,
+            $duration,
+            $memoryUsage,
+        );
+    }
+
+    /**
+     * @param resource $output
+     */
+    final protected static function receiptReporter($output): Reporter\ReceiptReporter
+    {
+        $workingDirectory = '/' . self::faker()->slug();
+
+        return new Reporter\ReceiptReporter(
+            new Output\Printer($output),
+            new Output\CompactRenderer(
+                new Output\Sanitizer(),
+                $workingDirectory,
+            ),
+            null,
+            null,
+            [],
+            $workingDirectory,
+            null,
+            null,
+            [],
+            [],
+            [],
+            [],
+        );
+    }
+
+    /**
+     * @param resource $output
+     */
+    final protected static function assertOutputContainsLine(
+        string $line,
+        $output,
+    ): void {
+        self::assertIsResource($output);
+
+        \rewind($output);
+
+        $contents = \stream_get_contents($output);
+
+        self::assertIsString($contents);
+        $lines = \explode(
+            \PHP_EOL,
+            $contents,
+        );
+
+        self::assertContains($line, $lines);
+    }
+
+    final protected static function emptyTestResult(): TestRunner\TestResult\TestResult
+    {
+        return new TestRunner\TestResult\TestResult(
+            0,
+            0,
+            0,
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            0,
         );
     }
 }

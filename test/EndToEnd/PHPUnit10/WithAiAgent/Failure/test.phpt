@@ -39,3 +39,15 @@ Configuration: %s/test/EndToEnd/PHPUnit10/WithAiAgent/Failure/phpunit.xml
   test/EndToEnd/PHPUnit10/WithAiAgent/Failure/ExampleTest.php:35
 
 FAILURES (3 tests, 3 assertions, 2 failures)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit10/WithAiAgent/Failure/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit10/WithAiAgent/Failure/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit10/WithAiAgent/Failure/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 1
+Tests: 3 run, 3 assertions, 2 failed

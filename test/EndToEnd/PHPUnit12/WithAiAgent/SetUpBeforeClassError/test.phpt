@@ -29,3 +29,15 @@ Configuration: %s/test/EndToEnd/PHPUnit12/WithAiAgent/SetUpBeforeClassError/phpu
   test/EndToEnd/PHPUnit12/WithAiAgent/SetUpBeforeClassError/ExampleTest.php:22
 
 ERRORS (1 test, 0 assertions, 1 error)
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit12/WithAiAgent/SetUpBeforeClassError/phpunit.xml
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit12/WithAiAgent/SetUpBeforeClassError/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit12/WithAiAgent/SetUpBeforeClassError/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: 2
+Tests: 1 run, 0 assertions, 1 errored

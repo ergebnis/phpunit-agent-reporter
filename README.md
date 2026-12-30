@@ -27,7 +27,21 @@ Runtime:       PHP 8.4.27
 Configuration: /path/to/phpunit.xml
 
 OK (5 tests, 5 assertions)
+
+--- RECEIPT
+Arguments: --configuration=phpunit.xml
+Working directory: /path/to
+Configuration: phpunit.xml (SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)
+Bootstrap: vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: 2026-12-28T14:00:53+00:00
+Ended: 2026-12-28T14:00:53+00:00 (completed)
+Duration: 0.021 seconds
+Shell exit code: 0
+Tests: 5 run, 5 assertions
 ```
+
+After the summary, the extension prints the receipt of the test run as the last record, as the compact output of [`phpunit/phpunit:^13.5.0`](https://github.com/sebastianbergmann/phpunit/tree/13.5.0) does. The receipt names how `phpunit/phpunit` was invoked, when the test run started and ended, the shell exit code, and the number of tests and issues. The following examples leave the receipt out.
 
 When tests fail, the extension prints each failure as soon as it happens, followed by the summary:
 
@@ -103,7 +117,7 @@ The extension cannot prevent `phpunit/phpunit` from printing output of tests, so
 
 For the same reason, `phpunit/phpunit` prints the message that the time limit for the test run was exceeded itself.
 
-Unlike the compact output of `phpunit/phpunit:^13.5.0`, the extension does not print the receipt of the test run, and the summary line does not begin with `STOPPED`, `INTERRUPTED`, or `TIME LIMIT EXCEEDED` when the test run was cut short.
+Unlike the compact output of `phpunit/phpunit:^13.5.0`, the summary line does not begin with `STOPPED`, `INTERRUPTED`, or `TIME LIMIT EXCEEDED` when the test run was cut short, and the receipt names a test run only as `completed`, as `stopped by --stop-on-*`, or as `stopped`.
 
 Because `phpunit/phpunit` may still report warnings after all tests have run, the extension prints the summary when the application has finished, that is, after a code coverage report printed to the console.
 

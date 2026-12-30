@@ -24,12 +24,21 @@ use PHPUnit\TestRunner;
  */
 final class ApplicationFinishedSubscriber implements Event\Application\FinishedSubscriber
 {
-    public function __construct(private readonly Reporter\ResultReporter $resultReporter)
-    {
+    public function __construct(
+        private readonly Reporter\ResultReporter $resultReporter,
+        private readonly Reporter\ReceiptReporter $receiptReporter,
+    ) {
     }
 
     public function notify(Event\Application\Finished $event): void
     {
-        $this->resultReporter->print(TestRunner\TestResult\Facade::result());
+        $result = TestRunner\TestResult\Facade::result();
+
+        $this->resultReporter->print($result);
+        $this->receiptReporter->print(
+            new \DateTimeImmutable(),
+            $event->shellExitCode(),
+            $result,
+        );
     }
 }

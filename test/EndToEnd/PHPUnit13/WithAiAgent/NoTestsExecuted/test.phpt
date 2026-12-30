@@ -24,3 +24,15 @@ Runtime:       PHP %s
 Configuration: %s/test/EndToEnd/PHPUnit13/WithAiAgent/NoTestsExecuted/phpunit.xml
 
 No tests executed!
+
+--- RECEIPT
+Arguments: --configuration=test/EndToEnd/PHPUnit13/WithAiAgent/NoTestsExecuted/phpunit.xml --filter=testDoesNotExist
+Working directory: %s
+Configuration: test/EndToEnd/PHPUnit13/WithAiAgent/NoTestsExecuted/phpunit.xml (SHA-256: %s)
+Bootstrap: test/EndToEnd/PHPUnit13/WithAiAgent/NoTestsExecuted/../../../../../vendor/autoload.php
+Extensions: Ergebnis\PHPUnit\AgentReporter\Extension
+Started: %s
+Ended: %s (completed)
+Duration: %s seconds
+Shell exit code: %d
+Tests: 0 run, 0 assertions
