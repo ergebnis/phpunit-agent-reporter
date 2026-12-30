@@ -95,12 +95,12 @@ final class JsonReporterTest extends Framework\TestCase
         self::assertJsonSatisfiesAgentReportSchema($json);
     }
 
-    public function testReportReturnsJsonWithResultFailureWhenShellExitCodeIsNotSuccess(): void
+    public function testReportReturnsJsonWithResultFailureWhenShellExitCodeIsFailure(): void
     {
         $faker = self::faker();
 
         $report = Report\Report::create(
-            Report\ShellExitCode::fromInt($faker->numberBetween(1, 100)),
+            Report\ShellExitCode::failure(),
             Report\ErroredTestList::create(),
             Report\FailedTestList::create(),
             Report\IncompleteTestList::create(),
