@@ -83,34 +83,59 @@ final class TestResultTranslator
         $failedTests = [];
 
         foreach ($testResult->testFailedEvents() as $event) {
-            $test = $event->test();
+            if ($event instanceof Event\Test\Failed) {
+                $test = $event->test();
 
-            $line = 0;
+                $line = 0;
 
-            if ($test->isTestMethod()) {
-                /** @var Event\Code\TestMethod $test */
-                $line = $test->line();
+                if ($test->isTestMethod()) {
+                    /** @var Event\Code\TestMethod $test */
+                    $line = $test->line();
+                }
+
+                $comparisonFailure = null;
+
+                if ($event->hasComparisonFailure()) {
+                    $eventComparisonFailure = $event->comparisonFailure();
+
+                    $comparisonFailure = ComparisonFailure::create(
+                        Actual::fromString($eventComparisonFailure->actual()),
+                        Diff::fromString($eventComparisonFailure->diff()),
+                        Expected::fromString($eventComparisonFailure->expected()),
+                    );
+                }
+
+                $failedTests[] = FailedTest::create(
+                    TestIdentifier::fromString($test->id()),
+                    File::fromString($test->file()),
+                    Line::fromInt($line),
+                    Message::fromString($event->throwable()->message()),
+                    $comparisonFailure,
+                );
+
+                continue;
             }
 
-            $comparisonFailure = null;
-
-            if ($event->hasComparisonFailure()) {
-                $eventComparisonFailure = $event->comparisonFailure();
-
-                $comparisonFailure = ComparisonFailure::create(
-                    Actual::fromString($eventComparisonFailure->actual()),
-                    Diff::fromString($eventComparisonFailure->diff()),
-                    Expected::fromString($eventComparisonFailure->expected()),
+            /**
+             * @see https://github.com/sebastianbergmann/phpunit/blob/12.2.0/src/Event/Events/Test/HookMethod/AfterLastTestMethodFailed.php
+             * @see https://github.com/sebastianbergmann/phpunit/blob/12.2.0/src/Event/Events/Test/HookMethod/BeforeFirstTestMethodFailed.php
+             */
+            if (
+                $event instanceof Event\Test\BeforeFirstTestMethodFailed
+                || $event instanceof Event\Test\AfterLastTestMethodFailed
+            ) {
+                $failedTests[] = FailedTest::create(
+                    TestIdentifier::fromString(\sprintf(
+                        '%s::%s',
+                        $event->calledMethod()->className(),
+                        $event->calledMethod()->methodName(),
+                    )),
+                    File::fromString($event->testClassName()),
+                    Line::fromInt(0),
+                    Message::fromString($event->throwable()->message()),
+                    null,
                 );
             }
-
-            $failedTests[] = FailedTest::create(
-                TestIdentifier::fromString($test->id()),
-                File::fromString($test->file()),
-                Line::fromInt($line),
-                Message::fromString($event->throwable()->message()),
-                $comparisonFailure,
-            );
         }
 
         return FailedTestList::create(...$failedTests);
