@@ -1,7 +1,0 @@
-{
-  "symbol-whitelist": [
-    "Ergebnis\\AgentDetector\\EnvironmentDetector",
-    "PHPUnit\\Event\\Test\\AfterLastTestMethodFailed",
-    "PHPUnit\\Event\\Test\\BeforeFirstTestMethodFailed"
-  ]
-}
