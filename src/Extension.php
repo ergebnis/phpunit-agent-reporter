@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Ergebnis\PHPUnit\AgentReporter;
 
 use Ergebnis\AgentDetector;
+use PHPUnit\Event;
 use PHPUnit\Runner;
 use PHPUnit\TextUI;
 
@@ -44,7 +45,16 @@ final class Extension implements Runner\Extension\Extension
             return;
         }
 
-        $facade->replaceOutput();
+        /**
+         * @see https://github.com/sebastianbergmann/phpunit/pull/6597
+         * @see https://github.com/sebastianbergmann/phpunit/blob/13.2.0/src/TextUI/Configuration/Configuration.php
+         */
+        if (
+            \method_exists($configuration, 'outputIsCompact')
+            && true === $configuration->outputIsCompact()
+        ) {
+            return;
+        }
 
         $target = 'php://stdout';
 
@@ -61,10 +71,79 @@ final class Extension implements Runner\Extension\Extension
             return;
         }
 
-        $facade->registerSubscribers(new Subscriber\Application\ApplicationFinishedSubscriber(
-            new Report\TestResultTranslator(),
-            new Reporter\JsonReporter(),
-            $output,
-        ));
+        /**
+         * @see https://github.com/sebastianbergmann/phpunit/blob/13.4.0/src/TextUI/Application.php
+         */
+        $facade->replaceProgressOutput();
+        $facade->replaceResultOutput();
+
+        $printer = new Output\Printer($output);
+        $workingDirectory = \getcwd();
+
+        if (!\is_string($workingDirectory)) {
+            $workingDirectory = '';
+        }
+
+        $compactRenderer = new Output\CompactRenderer(
+            new Output\Sanitizer(),
+            $workingDirectory,
+        );
+        $eventRenderer = new Reporter\EventRenderer($compactRenderer);
+
+        $progressReporter = new Reporter\ProgressReporter(
+            $printer,
+            $compactRenderer,
+            $eventRenderer,
+            !$configuration->disallowTestOutput(),
+        );
+
+        $displayDetailsOnAllIssues = $configuration->displayDetailsOnAllIssues();
+
+        $displayDetailsOnPhpunitNotices = $displayDetailsOnAllIssues;
+
+        /**
+         * @see https://github.com/sebastianbergmann/phpunit/blob/12.1.0/src/TextUI/Configuration/Configuration.php
+         */
+        if (
+            \method_exists($configuration, 'displayDetailsOnPhpunitNotices')
+            && true === $configuration->displayDetailsOnPhpunitNotices()
+        ) {
+            $displayDetailsOnPhpunitNotices = true;
+        }
+
+        $resultReporter = new Reporter\ResultReporter(
+            $printer,
+            $compactRenderer,
+            $eventRenderer,
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnIncompleteTests(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnSkippedTests(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnTestsThatTriggerDeprecations(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnTestsThatTriggerErrors(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnTestsThatTriggerNotices(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnTestsThatTriggerWarnings(),
+            $displayDetailsOnAllIssues || $configuration->displayDetailsOnPhpunitDeprecations(),
+            $displayDetailsOnPhpunitNotices,
+        );
+
+        $facade->registerSubscribers(
+            new Subscriber\Test\TestPreparationStartedSubscriber($progressReporter),
+            new Subscriber\Test\TestErroredSubscriber($progressReporter),
+            new Subscriber\Test\TestFailedSubscriber($progressReporter),
+            new Subscriber\Test\TestPrintedUnexpectedOutputSubscriber($progressReporter),
+            new Subscriber\Test\BeforeFirstTestMethodErroredSubscriber($progressReporter),
+            new Subscriber\Test\AfterLastTestMethodErroredSubscriber($progressReporter),
+            new Subscriber\TestRunner\TestRunnerExecutionFinishedSubscriber($progressReporter),
+            new Subscriber\Application\ApplicationFinishedSubscriber($resultReporter),
+        );
+
+        /**
+         * @see https://github.com/sebastianbergmann/phpunit/blob/12.2.0/src/Event/Events/Test/HookMethod/BeforeFirstTestMethodFailed.php
+         */
+        if (\interface_exists(Event\Test\BeforeFirstTestMethodFailedSubscriber::class)) {
+            $facade->registerSubscribers(
+                new Subscriber\Test\BeforeFirstTestMethodFailedSubscriber($progressReporter),
+                new Subscriber\Test\AfterLastTestMethodFailedSubscriber($progressReporter),
+            );
+        }
     }
 }

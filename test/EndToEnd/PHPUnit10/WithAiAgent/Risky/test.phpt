@@ -1,5 +1,5 @@
 --TEST--
-Extension outputs JSON with risky tests
+Extension prints risky tests
 --ENV--
 AI_AGENT=1
 --FILE--
@@ -17,31 +17,12 @@ $application = new TextUI\Application();
 
 $application->run($_SERVER['argv']);
 --EXPECTF--
-{
-    "result": "success",
-    "summary": {
-        "assertions": 0,
-        "deprecations": 0,
-        "errors": 0,
-        "failures": 0,
-        "incomplete": 0,
-        "notices": 0,
-        "phpunitDeprecations": 0,
-        "phpunitNotices": 0,
-        "phpunitWarnings": 0,
-        "risky": 1,
-        "skipped": 0,
-        "tests": 1,
-        "warnings": 0
-    },
-    "details": {
-        "risky": [
-            {
-                "file": "%s/test/EndToEnd/PHPUnit10/WithAiAgent/Risky/ExampleTest.php",
-                "line": %d,
-                "message": "This test did not perform any assertions",
-                "test": "Ergebnis\\PHPUnit\\AgentReporter\\Test\\EndToEnd\\PHPUnit10\\WithAiAgent\\Risky\\ExampleTest::testNotPerformingAssertions"
-            }
-        ]
-    }
-}
+PHPUnit %s by Sebastian Bergmann and contributors.
+
+Runtime:       PHP %s
+Configuration: %s/test/EndToEnd/PHPUnit10/WithAiAgent/Risky/phpunit.xml
+
+OK (1 test, 0 assertions, 1 risky)
+
+--- RISKY: Ergebnis\PHPUnit\AgentReporter\Test\EndToEnd\PHPUnit10\WithAiAgent\Risky\ExampleTest::testNotPerformingAssertions
+  This test did not perform any assertions

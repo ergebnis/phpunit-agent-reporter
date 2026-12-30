@@ -1,5 +1,5 @@
 --TEST--
-Extension outputs JSON when no tests were executed
+Extension prints that no tests were executed
 --ENV--
 AI_AGENT=1
 --FILE--
@@ -18,21 +18,9 @@ $application = new TextUI\Application();
 
 $application->run($_SERVER['argv']);
 --EXPECTF--
-{
-    "result": "success",
-    "summary": {
-        "assertions": 0,
-        "deprecations": 0,
-        "errors": 0,
-        "failures": 0,
-        "incomplete": 0,
-        "notices": 0,
-        "phpunitDeprecations": 0,
-        "phpunitNotices": 0,
-        "phpunitWarnings": 0,
-        "risky": 0,
-        "skipped": 0,
-        "tests": 0,
-        "warnings": 0
-    }
-}
+PHPUnit %s by Sebastian Bergmann and contributors.
+
+Runtime:       PHP %s
+Configuration: %s/test/EndToEnd/PHPUnit10/WithAiAgent/NoTestsExecuted/phpunit.xml
+
+No tests executed!
