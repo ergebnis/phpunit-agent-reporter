@@ -1331,7 +1331,7 @@ final class JsonReporterTest extends Framework\TestCase
      *     risky: int,
      *     skipped: int,
      *     tests: int,
-     *     warnings: int
+     *     warnings: int,
      * }
      */
     private static function summary(Report\Report $report): array

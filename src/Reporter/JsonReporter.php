@@ -77,7 +77,7 @@ final class JsonReporter implements Reporter
         }
 
         if ($report->deprecationList()->count()->isGreaterThan($zero)) {
-            $details['deprecations'] = $this->formatDeprecationList($report->deprecationList());
+            $details['deprecations'] = self::formatDeprecationList($report->deprecationList());
         }
 
         if ($report->incompleteTestList()->count()->isGreaterThan($zero)) {
@@ -92,7 +92,7 @@ final class JsonReporter implements Reporter
         }
 
         if ($report->noticeList()->count()->isGreaterThan($zero)) {
-            $details['notices'] = $this->formatNoticeList($report->noticeList());
+            $details['notices'] = self::formatNoticeList($report->noticeList());
         }
 
         if ($report->phpunitDeprecationList()->count()->isGreaterThan($zero)) {
@@ -151,7 +151,7 @@ final class JsonReporter implements Reporter
         }
 
         if ($report->warningList()->count()->isGreaterThan($zero)) {
-            $details['warnings'] = $this->formatWarningList($report->warningList());
+            $details['warnings'] = self::formatWarningList($report->warningList());
         }
 
         $data = [
@@ -172,7 +172,7 @@ final class JsonReporter implements Reporter
     /**
      * @return list<array{file: string, line: int, message: string, triggeredBy: list<string>}>
      */
-    private function formatDeprecationList(Report\DeprecationList $deprecationList): array
+    private static function formatDeprecationList(Report\DeprecationList $deprecationList): array
     {
         return \array_map(static function (Report\Deprecation $deprecation): array {
             return [
@@ -189,7 +189,7 @@ final class JsonReporter implements Reporter
     /**
      * @return list<array{file: string, line: int, message: string, triggeredBy: list<string>}>
      */
-    private function formatNoticeList(Report\NoticeList $noticeList): array
+    private static function formatNoticeList(Report\NoticeList $noticeList): array
     {
         return \array_map(static function (Report\Notice $notice): array {
             return [
@@ -208,7 +208,7 @@ final class JsonReporter implements Reporter
      *     file?: string,
      *     line?: int,
      *     message: string,
-     *     test?: string
+     *     test?: string,
      * }
      */
     private static function formatPhpunitIssue(
@@ -241,7 +241,7 @@ final class JsonReporter implements Reporter
     /**
      * @return list<array{file: string, line: int, message: string, triggeredBy: list<string>}>
      */
-    private function formatWarningList(Report\WarningList $warningList): array
+    private static function formatWarningList(Report\WarningList $warningList): array
     {
         return \array_map(static function (Report\Warning $warning): array {
             return [
